@@ -192,7 +192,7 @@
     {
       "name": "table",
       "type": "registry:ui",
-      "description": "Basic table. Headers are font-display uppercase. For sort/paginate use the DataTable composite.",
+      "description": "Basic table. Headers use the label style: Inter, sentence case, 12px medium, muted. For sort/paginate use the DataTable composite.",
       "files": [
         {
           "path": "components/ui/table.tsx",
@@ -322,7 +322,7 @@
     {
       "name": "kpi-card",
       "type": "registry:ui",
-      "description": "THE tile, as tlb-financial-tools ships it: label (text-xs, never smaller), value, optional delta and lucide icon.",
+      "description": "THE tile, as tlb-financial-tools ships it: label in the label style (Inter, sentence case, text-xs, never smaller), display-face value, optional delta and lucide icon.",
       "files": [
         {
           "path": "components/composites/kpi-card.tsx",
@@ -364,7 +364,7 @@
     {
       "name": "chart-tooltip",
       "type": "registry:ui",
-      "description": "Themed recharts tooltip content: monospace card with one line per series. Accepts a format function for currency/percent rendering.",
+      "description": "Themed recharts tooltip content: a card with one line per series in tabular figures. Accepts a format function for currency/percent rendering.",
       "files": [
         {
           "path": "components/composites/chart-tooltip.tsx",
@@ -400,7 +400,7 @@
     {
       "name": "delta",
       "type": "registry:ui",
-      "description": "Formatted change indicator with directional marker, mono numerals, and pos/neg tokens. Derives sign from the numeric value.",
+      "description": "Formatted change indicator with directional marker, tabular numerals, and pos/neg tokens. Derives sign from the numeric value.",
       "files": [
         {
           "path": "components/composites/delta.tsx",

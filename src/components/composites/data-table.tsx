@@ -66,7 +66,7 @@ function DataTable<TData, TValue>({
                         variant="ghost"
                         size="sm"
                         onClick={header.column.getToggleSortingHandler()}
-                        className="-ml-2 h-auto px-2 font-display text-xs uppercase tracking-wide text-muted-foreground"
+                        className="-ml-2 h-auto px-2 text-xs font-medium text-muted-foreground"
                       >
                         {flexRender(
                           header.column.columnDef.header,

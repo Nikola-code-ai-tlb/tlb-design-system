@@ -55,7 +55,7 @@ function ToolTabs<T extends string>({
               {item.count !== undefined ? (
                 <span
                   className={cn(
-                    "rounded-full bg-muted px-1.5 font-mono text-xs tabular-nums text-muted-foreground",
+                    "rounded-full bg-muted px-1.5 text-xs tabular-nums text-muted-foreground",
                     "in-data-[state=active]:bg-primary/15 in-data-[state=active]:text-primary",
                   )}
                 >
