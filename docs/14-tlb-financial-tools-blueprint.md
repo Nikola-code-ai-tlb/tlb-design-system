@@ -44,8 +44,8 @@ The package ships **no CSS**. Tokens and fonts come from the host app's CSS, whi
 ## 3. Tokens, fonts and theme bootstrapping
 
 1. Copy `starter-kit/tailwind.css` to `apps/web/src/index.css`. Add one `@source "../../<tool>/src";` per tool workspace, plus `@source "../../../packages/ui/src";` and `@source "../../../packages/auth/src";`. Without them Tailwind never generates the tools' classes in the portal build: KPIs stack and layouts collapse.
-2. Copy `starter-kit/index.html` to `apps/web/index.html`. It loads Bebas Neue, Inter and JetBrains Mono from Google Fonts, sets `<html class="dark">`, and runs the pre-paint script that applies a saved light theme before React mounts.
-3. Put the licensed `BebasNeuePro-BoldItalic.otf` in `apps/web/public/fonts/` and preload it in `index.html`. It draws the header wordmark and the flapboard.
+2. Copy `starter-kit/index.html` to `apps/web/index.html`. It loads Inter from Google Fonts (and Bebas Neue as the fallback display face), preloads the two Bebas Neue Pro files, sets `<html class="dark">`, and runs the pre-paint script that applies a saved light theme before React mounts.
+3. Put the licensed `BebasNeuePro-Bold.otf` and `BebasNeuePro-BoldItalic.otf` in `apps/web/public/fonts/`. Bold draws every heading and big figure; Bold Italic draws the header wordmark and the flapboard. Once they are served, `family=Bebas+Neue` can come out of the Google Fonts link, as in the portal.
 4. Copy `src/lib/firm-themes.ts` to `apps/web/src/features/branding/firm-themes.ts`.
 5. Wrap the app in `<ThemeProvider attribute="class" defaultTheme="dark" storageKey="theme">` from next-themes.
 

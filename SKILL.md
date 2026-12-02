@@ -32,9 +32,9 @@ Read [AGENTS.md](./AGENTS.md) first, then the doc that matches what you are abou
 - **The accent only for action, active, and focus.** TLB orange `#FF6400` (black label), or the active firm's accent. Never decoration, never large fills, never data.
 - **Firms are colours only.** Same components, fonts and TLB logo for every firm.
 - **Green / red only for data signal** (gains, losses, pass, fail). Never for generic chrome.
-- **Inter** for UI text; **JetBrains Mono** (tabular) for every number; **Bebas Neue** uppercase for display headers; **Bebas Neue Pro** Bold Italic only for the wordmark.
+- Two faces, from the brand sheet: **Bebas Neue Pro** (capitals) for display headers and the wordmark, **Inter** for everything else. No monospace face: numbers are Inter with tabular numerals (`font-mono` or `figures`). Bebas Neue Pro is licensed and self-hosted; without the files the stack falls back to Bebas Neue.
 - Tight radii, restrained fast motion, no emoji, no decorative gradients, no em dashes.
-- Voice is terse, precise, operator-facing, sentence case for body, UPPERCASE tracked-out labels for eyebrows.
+- Voice is terse, precise, operator-facing. Sentence case for body and for labels (Inter, 12px, `text-xs font-medium text-muted-foreground`); capitals only in display type.
 - No inline hex colors, no `any`, no competing UI libraries, no inline `style={}` for layout. Use `cn()` for any conditional className.
 
 ## How to work

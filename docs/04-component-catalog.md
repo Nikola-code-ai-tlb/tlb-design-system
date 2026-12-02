@@ -37,10 +37,10 @@ The pieces every tool is built from. See [14-tlb-financial-tools-blueprint.md](.
 
 | Composite | Purpose |
 |---|---|
-| `ToolPage` | Page root and header: `flex flex-col gap-5 py-6`, `h1` in `font-display text-2xl uppercase`, one muted description line, `actions` on the right. |
+| `ToolPage` | Page root and header: `flex flex-col gap-5 py-6`, `h1` in `font-display text-2xl` (capitals), one muted description line, `actions` on the right. |
 | `ToolTabs` | One tab strip under the header: line variant, items `{ value, label, count?, icon? }`, optional right-hand children. You own the active value and render the content. |
 | `Notice`, `LoadingState` | The inline message (`tone`: `info`, `error` with `role="alert"`, `sample`) with optional `action`; a spinner and label with `role="status"`. |
-| `KpiCard` | THE tile: label `text-xs` (never smaller), value, optional `delta` `{ value, positive }`, optional lucide `icon`. |
+| `KpiCard` | THE tile: label in the label style (`text-xs font-medium text-muted-foreground`, sentence case, never smaller), display-face value, optional `delta` `{ value, positive }`, optional lucide `icon`. |
 | `FilterBar` | Period segmented buttons plus an optional user select. |
 | `DataTable` | @tanstack/react-table + `Table`, sort and paginate built in. |
 | `EmptyState` | Icon, title, description, action. |
@@ -65,7 +65,7 @@ Built on the same tokens; some need the [design-system additions](./03-tokens-an
 |---|---|
 | `PageHeader` | Title, subtitle and actions for a standalone app. A tool inside the portal uses `ToolPage`. |
 | `StatusBadge` | Status pill with paired icon: review and workflow statuses. |
-| `Sparkline`, `Delta` | Inline spark bars; signed directional change in mono. |
+| `Sparkline`, `Delta` | Inline spark bars; signed directional change in tabular figures. |
 | `SignalBadge`, `LiveSync` | Data-signal pill; data-freshness chip. |
 | `BrandMark` | The TLB logo in a black lozenge. |
 | `ToolLauncher` | Launcher tile for a tools grid. The portal dashboard uses its own pinned-tool cards; see the blueprint. |

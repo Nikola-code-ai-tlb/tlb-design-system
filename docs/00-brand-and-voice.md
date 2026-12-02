@@ -6,7 +6,7 @@ The product-side brief for everything in this repo: what TLB is, who uses it, ho
 
 **The Launch Box** is an *internal tool platform*, not a consumer product. It hosts a suite of specialized financial tools behind a single shell: think of it as the operating surface where a firm's analysts run reconciliations, monitor exposure, build pricing spreadsheets, and audit ledgers. Users are professionals who live in the product all day, so the design optimizes for **density, precision, scannability, and trust** over marketing polish.
 
-The aesthetic is **"developer-grade financial terminal"**: a GitHub-dark canvas by default with an equally designed light theme, crossed with the data discipline of a trading terminal (tabular monospaced numbers, strict green/red signal), and branded with a single **accent** reserved for action and focus: TLB orange, or the active firm's brand colour. The reference implementation is the tlb-financial-tools portal; [14-tlb-financial-tools-blueprint.md](./14-tlb-financial-tools-blueprint.md) describes it.
+The aesthetic is **"developer-grade financial terminal"**: a GitHub-dark canvas by default with an equally designed light theme, crossed with the data discipline of a trading terminal (tabular numbers, strict green/red signal), and branded with a single **accent** reserved for action and focus: TLB orange, or the active firm's brand colour. The reference implementation is the tlb-financial-tools portal; [14-tlb-financial-tools-blueprint.md](./14-tlb-financial-tools-blueprint.md) describes it.
 
 ## 2. Content fundamentals (voice and copy)
 
@@ -16,7 +16,8 @@ TLB copy is written the way good financial software talks: **terse, precise, and
 - **Person:** Address the user as "you" sparingly; mostly write **imperative, object-first labels**, *"Run reconciliation"*, *"Export ledger"*, *"Open positions (142)"*. Avoid "we".
 - **Casing:**
   - **Sentence case** for body copy, descriptions, helper text, and most buttons (*"Reconcile ledgers across desks"*).
-  - **UPPERCASE with wide tracking** for eyebrows, table column headers, and metric labels (*"ASSETS UNDER MGMT"*, *"NOTIONAL (USD)"*). This is a signature TLB device: small, faint, tracked-out labels above dense data.
+  - **Sentence case for labels too**: eyebrows, table column headers and metric labels (*"Assets under mgmt"*, *"Notional (USD)"*). They are small, muted, 12px Inter above dense data. They used to be tracked-out capitals; they are not any more.
+  - **Capitals** only for display type: page titles, card titles and big figures. The display face sets them, so write the text normally.
   - **Title Case** only for proper product or desk names (*"Global Macro"*, *"Portfolio Risk Engine"*).
 - **Numbers are first-class.** Always show currency symbol, thousands separators, and fixed decimals (`$1,204,889.50`). Deltas always carry sign and direction (`▲ +3.42%`, `▼ −1.08%`, never bare). Use the real minus glyph `−` (U+2212), not a hyphen, in financial figures.
 - **Timestamps and provenance** are part of the voice: *"Last synced 2 minutes ago · 14,208 rows scanned"*. TLB always tells you how fresh and how complete the data is.
@@ -34,19 +35,21 @@ Dark is the default and light is a full product, not an afterthought: both ship 
 ### Color
 
 - **Surfaces climb a ladder, not a gradient.** Dark: `bg-0 #0d1117` (canvas) → `bg-1 #161b22` (cards) → `bg-2 #1c2128` (inputs, hover rows) → `bg-3 #262c36` (menus). Light: canvas `#F6F8FA`, card `#FFFFFF`, well `#EFF2F6`. Use the semantic utilities (`bg-bg-canvas|surface|raised|overlay`), a hairline border, and no drop-shadows on flat panels.
-- **The accent is sacred.** TLB orange `#FF6400`, or the active firm's accent, is reserved for **primary action, active or selected state, and focus**. Never decoration, never a large fill. Its label colour is `--accent-foreground` (black on TLB orange). Accent as text uses `text-accent-ink`, tuned per theme.
+- **The accent means something.** TLB orange `#FF6400`, or the active firm's accent, marks **the brand name, a primary action, a selected or pinned state, focus, and "needs attention"**. Headings, icons and arrows are neutral. Never decoration, never a large fill. Its label colour is `--accent-foreground` (black on TLB orange). Accent as text uses `text-accent-ink`, tuned per theme.
 - **One colour per firm, nothing else.** A firm retints the accent, the header tint and the chart series through its token set. It never brings its own fonts, components or logo. See [12-firm-themes.md](./12-firm-themes.md).
 - **Green and red are data-only.** `text-positive` / `text-negative` (light `#00A147` / `#E56062`, dark `#4ade80` / `#f87171`) mean up or down, gain or loss, pass or fail, and nothing else. See [03-tokens-and-theme.md](./03-tokens-and-theme.md#data-signal-tokens).
 - **Borders over shadows.** A hairline (`border-border`: `#CCD4DB` light, `#30363d` dark) defines almost every container.
 
 ### Type
 
-- **Inter** is the body family (`--font-sans`), at `0.875rem` / 1.5 on `body`. Weights 400 to 700.
-- **JetBrains Mono** (`--font-mono`) for figures, identifiers, header controls and anything tabular, with `tabular-nums` where columns align.
-- **Bebas Neue** (`--font-display`) for page titles (`font-display text-2xl uppercase`), card titles and display figures. Always uppercase.
-- **Bebas Neue Pro Bold Italic** (`--font-brand`) only for the header wordmark ("ACCELERATED BY THE LAUNCH BOX") and the dashboard flapboard. It is a licensed, self-hosted file.
-- All three web fonts load from Google Fonts in `index.html`. No other faces.
-- Dense scale: body 14px, labels 11 to 12px (never below `text-xs` on tiles), page titles 24px, dashboard figures 48px, hero up to 80px.
+The brand sheet names two faces. There is no third, and no monospace.
+
+- **Bebas Neue Pro** (`--font-display`) for page titles (`font-display text-2xl`), card titles and display figures. Always capitals: the token file sets that on `.font-display`. The Bold Italic cut (`--font-brand`) draws the header wordmark ("ACCELERATED BY THE LAUNCH BOX") and the dashboard flapboard.
+- **Inter** (`--font-sans`) for everything else: body at `0.875rem` / 1.5, and every label. Weights 400 to 700.
+- **Figures** use `font-mono` or the `figures` utility: Inter with tabular numerals, so columns align. The token name is historical.
+- **Labels** are Inter, sentence case, 12px (`text-xs font-medium text-muted-foreground`). Never capitals, never letter-spaced, never under 12px, never the display face.
+- Bebas Neue Pro is licensed: each app self-hosts the Bold and Bold Italic files, and falls back to Bebas Neue without them. Inter loads from Google Fonts in `index.html`. See [03-tokens-and-theme.md](./03-tokens-and-theme.md#fonts).
+- Dense scale: body 14px, labels 12px, page titles 24px, dashboard figures 48px, hero up to 80px.
 
 ### Spacing, radii, shape
 
@@ -88,7 +91,7 @@ Dark is the default and light is a full product, not an afterthought: both ship 
 - **Unicode as icons:** the triangle markers `▲ ▼` and arrows `→` are used inline in numeric / data contexts (deltas, links) where a full icon would be too heavy. The real minus `−` is used in figures. The `Delta` composite encodes this convention.
 - **Emoji:** never.
 - **Portal header mark:** the orange arrow alone (`public/brand/tlb/tlb-arrow.png`, 22px) followed by the "ACCELERATED BY THE LAUNCH BOX" wordmark in `font-brand`. The TLB logo is the only logo in any TLB app, whatever the active firm.
-- **Brand mark:** `public/tlb-logo.png` is the official logo. It is a stacked, left-aligned wordmark "THE LAUNCH / BOX" set in a heavy condensed grotesque, in white, with a single solid orange `#FF6400` launch arrow (pointing up-and-to-the-right) at the top-right, all on a solid black field. There is no box outline or container in the mark. Clear-space: keep at least the height of one wordmark line clear on all sides. The logo's native background is black; on lighter dark surfaces place it inside a rounded black tile so it reads as a deliberate brand lozenge. The `BrandMark` composite in `src/components/composites/brand-mark.tsx` renders this lozenge at three sizes.
+- **Brand mark:** `public/tlb-logo.png` is the official logo. It is a stacked, left-aligned wordmark "THE LAUNCH / BOX" set in a heavy condensed grotesque, in white, with a single solid orange launch arrow (pointing up-and-to-the-right) at the top-right, all on a solid black field. The artwork files are filled `#FF6600`, not the sheet's `#FF6400`; that is an open brand question, so use the files as they are and do not recolour them. There is no box outline or container in the mark. Clear-space: keep at least the height of one wordmark line clear on all sides. The logo's native background is black; on lighter dark surfaces place it inside a rounded black tile so it reads as a deliberate brand lozenge. The `BrandMark` composite in `src/components/composites/brand-mark.tsx` renders this lozenge at three sizes.
 
 ## 5. Cross-references
 

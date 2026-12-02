@@ -7,6 +7,14 @@ Versioning uses a calendar scheme: `YYYY.Q.PATCH`.
 
 ## [Unreleased]
 
+### Changed (2026-12-02: brand sheet colours, two faces, the label style)
+Follows tlb-financial-tools#401 and its decision 0024. A consumer sees all of this the next time it re-pulls.
+- **Fonts: two faces, from the brand sheet.** `--font-display` is Bebas Neue Pro with Bebas Neue as the fallback. `--font-mono` is the Inter stack with tabular numerals; there is no monospace face and JetBrains Mono is no longer loaded. `.font-display` is uppercase by default (`normal-case` opts out).
+- **Bebas Neue Pro is licensed and is not in this public repo.** The token file declares the Bold and Bold Italic cuts at `/fonts/`; a consuming app self-hosts both files (the portal's are in `apps/web/public/fonts/`). Without them the stack falls back to Bebas Neue.
+- **Colours.** Improv's dark accent is Pulse Raspberry `#CC3366` (was `#C13C86`, on no sheet). Echelon's light theme takes Echelon Blue `#000066` with a white label for fill, ink and lead chart series (was a darkened Acid Yellow). `applyFirmTheme` reads the new optional `accent-foreground-light`. TLB orange was already `#FF6400`.
+- **The label style.** `eyebrow` is Inter, sentence case, 12px medium, no capitals, no letter-spacing. `figures` is tabular numerals in Inter. `KpiCard` labels, `TableHead` and the `DataTable` sort header are `text-xs font-medium text-muted-foreground`; the `ToolTabs` count pill drops `font-mono`.
+- Docs: AGENTS.md, 00, 02, 03, 04, 09, 12, 14, both SKILL.md files and the starter kit. Three typography rules added to AGENTS.md and 03.
+
 ### Changed (2026-11-09: tlb-financial-tools is the source of truth)
 - `src/styles/tailwind.css` is now the portal's `apps/web/src/index.css`: orange `#FF6400`, light and dark tracks, firm token sets, tool palettes, flapboard and card motion. `info`, `info-dim`, `warning-dim` and `bg-sunken` now come from the portal (tlb-financial-tools#366); a marked "Design-system additions" block keeps only motion tokens and the console utilities. `--ease-out` is no longer redefined.
 - Fonts match the portal: Bebas Neue, Inter, JetBrains Mono from Google Fonts; Bebas Neue Pro only for the wordmark. Manrope, Helvetica, Arial Black and Barlow are gone.

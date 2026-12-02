@@ -73,8 +73,11 @@ src/
 - Primary: `bg-primary text-primary-foreground` (TLB Orange `#FF6400` with a black label; follows the active firm).
 - Destructive: `bg-destructive text-destructive-foreground` (TLB Dark Orange).
 - Body: `text-foreground` on `bg-background`.
-- Display headings: `font-display uppercase` (Bebas Neue).
-- Body: `font-sans` (Inter). Figures and identifiers: `font-mono` (JetBrains Mono).
+- Display headings: `font-display` (Bebas Neue Pro, falling back to Bebas Neue). Always capitals; the token file sets that.
+- Body and labels: `font-sans` (Inter). Figures: `font-mono` or `figures`, which are Inter with tabular numerals. There is no monospace face.
+- Labels are Inter, sentence case, 12px: `text-xs font-medium text-muted-foreground`. Never capitals, never letter-spaced, never the display face.
+- The accent marks the brand name, a primary action, a selected or pinned state, and "needs attention". Headings, icons and arrows are neutral.
+- Bebas Neue Pro is licensed: self-host the Bold and Bold Italic files in `public/fonts/`. Never commit them to a public repo.
 - Firms differ by colour tokens only (`applyFirmTheme`); never add a per-firm component, font or logo.
 
 ## Copy Rules
