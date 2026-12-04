@@ -1,14 +1,16 @@
 # Project State: TLB Design System
 
 Current snapshot. Overwrite stale entries; this is not a changelog (git holds history).
-Last updated: 2026-12-02 · branch `feat/brand-sheet-standardisation`
+Last updated: 2026-12-04 · branch `feat/tlb-logo-library`
 
 ## Done
+- Brand sheet colours, two faces and the label style (merged, #22).
 - Registry of shadcn primitives and TLB composites on GitHub Pages; Claude Code plugin marketplace (`.claude-plugin/`, `skills/`), `llms.txt`.
 - **tlb-financial-tools is the source of truth** (merged, #21): token file, fonts, shared primitives and composites copied from the portal; `AppShell` rebuilt as the portal shell; `firm-themes` lib and `theme-toggle` added; portco components, pages, tokens and logos removed; docs rewritten, including the rebuild blueprint (`docs/14-...`). ADR `decisions/2026-11-09-fintools-is-the-source-of-truth.md`.
 
 ## In flight
-- `feat/brand-sheet-standardisation` PR awaiting review. It follows tlb-financial-tools#401 (portal decision 0024): two faces (Bebas Neue Pro, Inter), no monospace, the label style (Inter, sentence case, 12px) in `eyebrow`, `KpiCard`, `TableHead` and the `DataTable` sort header, Improv dark accent `#CC3366`, Echelon light theme in Echelon Blue with a white label.
+- `feat/tlb-logo-library` PR: the full logo library in `public/brand/tlb/logos/` (30 files, from the brand team's 2026-12-04 OneDrive export, ARCHIVE folder and fonts left out), two new transparent "Accelerated by" lockups, and the Logos page (`#/logos`). Goes live when merged (Pages deploys from `main`).
+- The org root, https://the-launch-box.github.io/, was a 404 (and `AppShell`'s brand link points at `/`, so the demo site's logo led there). It is now served by the `The-Launch-Box/the-launch-box.github.io` repo: a static landing page linking to this site's pages.
 
 ## Blocked / not started
 - Copying from the portal is manual. Generating `src/styles/tailwind.css` from the portal in CI would stop drift.
@@ -23,4 +25,4 @@ Last updated: 2026-12-02 · branch `feat/brand-sheet-standardisation`
 - Colours and fonts come from the brand sheet; a firm token is a sheet colour or a lightness derivation of one. Portal decision 0024, mirrored here without a second ADR.
 
 ## Next step
-- Review and merge the PR after tlb-financial-tools#401 lands, then let the Echelon Automation Hub and the other consumers re-pull and self-host the two Bebas Neue Pro files.
+- Review and merge `feat/tlb-logo-library`. Then let the Echelon Automation Hub and the other consumers re-pull and self-host the two Bebas Neue Pro files.

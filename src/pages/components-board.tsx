@@ -11,6 +11,7 @@ import {
   TrendingUp,
   User,
 } from "lucide-react";
+import { Link } from "react-router";
 import { toast } from "sonner";
 
 import { cn } from "@/lib/utils";
@@ -29,6 +30,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
   Card,
+  CardAction,
   CardContent,
   CardDescription,
   CardFooter,
@@ -190,6 +192,11 @@ function BrandLogoShowcase() {
           colour tokens alone (see Firm themes); they get no logo, font or
           component of their own.
         </CardDescription>
+        <CardAction>
+          <Button asChild variant="outline" size="sm">
+            <Link to="/logos">Every logo, with downloads</Link>
+          </Button>
+        </CardAction>
       </CardHeader>
       <CardContent>
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">

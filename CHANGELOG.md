@@ -7,6 +7,14 @@ Versioning uses a calendar scheme: `YYYY.Q.PATCH`.
 
 ## [Unreleased]
 
+### Added (2026-12-04: the logo library)
+- Every Launch Box logo in `public/brand/tlb/logos/`: primary (horizontal and stacked, black and white lettering), secondary (arrow, three block marks), "Accelerated by The Launch Box" and TLB Mexico. SVG masters, 2400px and 600px PNGs where the brand team supplied them. Archived artwork and the licensed fonts are not included.
+- Two new transparent "Accelerated by The Launch Box" lockups with the badge removed: `accelerated-by-tlb-white.png` (dark backgrounds) and `accelerated-by-tlb-black.png` (light backgrounds). Both are cut from the dark badge, whose edges are clean; the cyan badge has resampling halos around the arrow.
+- A Logos page (`#/logos`) that previews each logo on the background it is drawn for and links its files. Linked from the home page and the component board.
+
+### Fixed (2026-12-04)
+- `docs/00-brand-and-voice.md` described `tlb-logo.png` as white lettering on black. It is black lettering on a transparent background.
+
 ### Changed (2026-12-02: brand sheet colours, two faces, the label style)
 Follows tlb-financial-tools#401 and its decision 0024. A consumer sees all of this the next time it re-pulls.
 - **Fonts: two faces, from the brand sheet.** `--font-display` is Bebas Neue Pro with Bebas Neue as the fallback. `--font-mono` is the Inter stack with tabular numerals; there is no monospace face and JetBrains Mono is no longer loaded. `.font-display` is uppercase by default (`normal-case` opts out).

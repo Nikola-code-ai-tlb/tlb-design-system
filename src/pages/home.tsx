@@ -16,6 +16,11 @@ const DESTINATIONS = [
     title: "Firm themes",
     description: "One set of components, retinted per firm by colour tokens alone.",
   },
+  {
+    to: "/logos",
+    title: "Logos",
+    description: "Every Launch Box logo, in SVG and PNG, ready to download.",
+  },
 ];
 
 export function Home() {
@@ -25,7 +30,7 @@ export function Home() {
         title="TLB Design System"
         description="The UI of tlb-financial-tools: tokens, fonts, components and the patterns that hold them together."
       >
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
           {DESTINATIONS.map((d) => (
             <Link
               key={d.to}

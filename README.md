@@ -19,6 +19,9 @@ The board uses hash routing, so every surface has a stable deep link.
 | Board home | https://the-launch-box.github.io/tlb-design-system/#/ |
 | Component catalog | https://the-launch-box.github.io/tlb-design-system/#/components |
 | Firm themes | https://the-launch-box.github.io/tlb-design-system/#/firm-themes |
+| Logos (downloads) | https://the-launch-box.github.io/tlb-design-system/#/logos |
+
+Every Launch Box logo (primary, secondary, "Accelerated by The Launch Box" and TLB Mexico) lives in [`public/brand/tlb/logos/`](./public/brand/tlb/logos/), as SVG masters and PNG exports where the brand team supplied them. The Logos page previews each one and links its files.
 
 Firms are themed by colour tokens only: every firm gets the same components, fonts and TLB logo. The per-portco brand pages, fonts and logos this repo used to carry were removed on 2026-11-09 (see [docs/12-firm-themes.md](./docs/12-firm-themes.md)).
 
