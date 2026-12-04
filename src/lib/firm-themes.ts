@@ -9,7 +9,8 @@
  *
  * Colors are NOT held here: each firm owns a token set in `index.css`
  * (`--firm-<key>-accent|accent-light|ink|ink-light|accent-foreground|primary|
- * chart-1..4|chart-1..4-light|chart-1..4-ink-light`), honoring the "colors only
+ * chart-1..4|chart-1..4-light|chart-1..4-ink-light`, plus an optional
+ * `accent-foreground-light`), honoring the "colors only
  * in index.css" rule. At runtime the active firm's set is copied into generic
  * slots (`--accent`, `--accent-ink`, `--accent-foreground`, `--firm-primary`,
  * `--firm-chart-*`, `--firm-chart-*-ink`) that the semantic tokens chain off, so
@@ -64,6 +65,8 @@ export type FirmVarPart =
   | "ink"
   | "ink-light"
   | "accent-foreground"
+  /** Optional. Only a firm whose light fill needs a different label sets it. */
+  | "accent-foreground-light"
   | "primary"
   | "chart-1"
   | "chart-2"
@@ -80,11 +83,10 @@ export type FirmVarPart =
 
 /**
  * Theme-independent parts copied straight into their runtime slot. The accent,
- * ink, and chart slots are set separately (below) because which track applies
- * depends on the active theme.
+ * its label colour, the ink, and the chart slots are set separately (below)
+ * because which track applies depends on the active theme.
  */
 const GENERIC_SLOTS = {
-  "accent-foreground": "--accent-foreground",
   primary: "--firm-primary",
 } satisfies Partial<Record<FirmVarPart, string>>;
 
@@ -95,6 +97,7 @@ const CHART_SERIES = [1, 2, 3, 4] as const;
 const RESET_SLOTS = [
   ...Object.values(GENERIC_SLOTS),
   "--accent",
+  "--accent-foreground",
   "--accent-ink",
   ...CHART_SERIES.flatMap((n) => [`--firm-chart-${n}`, `--firm-chart-${n}-ink`]),
 ];
@@ -159,6 +162,15 @@ export function applyFirmTheme(
   // stable) can still fall back to the class.
   const dark = isDark ?? root.classList.contains("dark");
   copy(dark ? "accent" : "accent-light", "--accent");
+  // The label on the accent fill. One value serves both themes for every firm
+  // but Echelon, whose light fill is Echelon Blue and needs a light label.
+  const lightLabel = styles
+    .getPropertyValue(firmVar(theme, "accent-foreground-light"))
+    .trim();
+  copy(
+    !dark && lightLabel ? "accent-foreground-light" : "accent-foreground",
+    "--accent-foreground",
+  );
   copy(dark ? "ink" : "ink-light", "--accent-ink");
   for (const n of CHART_SERIES) {
     copy(dark ? `chart-${n}` : `chart-${n}-light`, `--firm-chart-${n}`);

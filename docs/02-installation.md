@@ -137,7 +137,7 @@ export default function Smoke() {
 }
 ```
 
-Run `npm run dev`. The "TLB UI Smoke Test" header must render in Bebas Neue, orange (`#FF6400` on dark, `#E35C00` on light), and the body in Inter. Buttons must use the TLB palette. Delete the smoke route once verified.
+Run `npm run dev`. The "TLB UI Smoke Test" header must render in capitals in Bebas Neue Pro (or Bebas Neue, if the licensed font files are not in `public/fonts/` yet), orange (`#FF6400` on dark, `#E35C00` on light), and the body in Inter. Buttons must use the TLB palette. Delete the smoke route once verified.
 
 ## 7. Configure Linting
 

@@ -15,36 +15,57 @@ Every colour, font, radius and motion value the TLB apps use, and the rules that
 
 ## Fonts
 
-Three Google Fonts faces, loaded in `index.html` with `media="print"` and an `onload` swap so they never block first paint:
+The brand sheet ("Brand Guidelines - Visual 1") names two faces for The Launch Box: **Bebas Neue Pro** for headings and **Inter** for everything else. There is no monospace face and no third face. JetBrains Mono, Manrope, Helvetica and Arial Black are gone; do not add them back.
+
+| Token | Value | Used for |
+|---|---|---|
+| `--font-display` | `"Bebas Neue Pro", "Bebas Neue", "Arial Narrow", Impact, sans-serif` | Page titles (`font-display text-2xl`), card and dialog titles, big figures such as KPI values. |
+| `--font-brand` | the same stack | The header wordmark and the flapboard, in bold italic. |
+| `--font-sans` | `"Inter", ui-sans-serif, system-ui, ...` | Body text and every label. The `body` base rule sets it at `0.875rem`, `line-height: 1.5`. |
+| `--font-mono` | the Inter stack, with `--font-mono--font-feature-settings: "tnum"` | Figures that line up in columns. The name is historical: it is not a monospace face. It stays so existing `font-mono` call sites keep working. |
+
+### Loading them
+
+Inter comes from Google Fonts in `index.html`, with `media="print"` and an `onload` swap so it never blocks first paint. Every weight in the link is used.
 
 ```html
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link
-  href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+  href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap"
   rel="stylesheet" media="print" onload="this.media='all'"
 />
 ```
 
-| Token | Value | Used for |
+**Bebas Neue Pro is licensed, so each app self-hosts it.** The token file declares two cuts with `@font-face`, both at weight 700:
+
+| File | Cut | Draws |
 |---|---|---|
-| `--font-display` | `"Bebas Neue", "Arial Narrow", Impact, sans-serif` | Page titles (`font-display text-2xl uppercase`), card titles, uppercase labels, KPI values. |
-| `--font-brand` | `"Bebas Neue Pro", "Bebas Neue", ...` | The header wordmark and the flapboard only. Bold italic. |
-| `--font-sans` | `"Inter", ui-sans-serif, system-ui, ...` | Body text. The `body` base rule sets it at `0.875rem`, `line-height: 1.5`. |
-| `--font-mono` | `"JetBrains Mono", "Fira Code", "Cascadia Code", Consolas, ...` | Figures, identifiers, header controls, anything tabular. |
+| `/fonts/BebasNeuePro-Bold.otf` | Bold | Headings and figures (`font-display`). |
+| `/fonts/BebasNeuePro-BoldItalic.otf` | Bold Italic | The wordmark and the flapboard (`font-brand font-bold italic`). |
 
-**Bebas Neue Pro is licensed.** The portal self-hosts one cut, `public/fonts/BebasNeuePro-BoldItalic.otf`, declared with `@font-face` in the token file and preloaded in `index.html`. This public repo does not ship the file, so here `--font-brand` falls back to Bebas Neue. A TLB app copies the file from the portal repo.
+The portal serves them from `apps/web/public/fonts/` and preloads both in its `index.html`. A TLB app copies the two files from the portal repo into its own `public/fonts/` and keeps the preloads (`starter-kit/index.html` has them).
 
-Every weight in the link is used. Do not add Manrope, Helvetica, Arial Black or any other face: older copies of this doc named them, and five tools still declare them standalone. The portal never loaded them.
+**This repo and its GitHub Pages site are public, so the font files are not here and must never be committed here.** Without them the `@font-face` rules fail quietly and the stack falls back to **Bebas Neue**, which is why the Google Fonts link above still fetches it. The demo site therefore shows Bebas Neue; an app with the files shows the real face. An app that serves the Pro files may drop `family=Bebas+Neue` from its link, as the portal does.
+
+### Typography rules
+
+Three rules go with the tokens. They are the portal's (tlb-financial-tools decision 0024).
+
+1. **Display type is capitals.** Bebas Neue Pro has a lowercase; the Bebas Neue it replaces did not. The base layer sets `.font-display { text-transform: uppercase }`, so a display heading needs no `uppercase` class. Use `normal-case` to opt one element out.
+2. **Labels are Inter, sentence case, 12px.** `text-xs font-medium text-muted-foreground`, or the `eyebrow` utility. That covers KPI labels, table headers, eyebrows, sidebar groups and card meta. Not capitals, not letter-spaced, never under 12px, and never the display face. `KpiCard`, `TableHead` and the `DataTable` sort header already follow it.
+3. **The firm accent means something.** It marks the brand name, a primary action, a selected or pinned state, and "needs attention". Headings, tool icons and arrows are neutral.
 
 ## TLB brand palette
 
 Literal colour lives only inside `@theme`. Everything else references a token.
 
+The brand sheet is the source for every brand colour. TLB's six: Black `#000000`, Orange `#FF6400`, Red `#FF3300`, Blue `#33FFFF`, Dark Gray `#6C808B`, Light Gray `#E4EFF4`. Orange and Red are the tokens below; Blue and Dark Gray are TLB's third and fourth chart series; Light Gray is not a token yet. Each firm's sheet colours are listed in [12-firm-themes.md](./12-firm-themes.md#brand-sheet-colours).
+
 | Token | Value | Notes |
 |---|---|---|
-| `--color-tlb-orange` | `#FF6400` | The brand orange. Also the default `--accent`. Older docs said `#FF6600`; the portal is `#FF6400`. |
-| `--color-tlb-dark-orange` | `#FF3300` | `--color-destructive`. |
+| `--color-tlb-orange` | `#FF6400` | The sheet's Orange. Also the default `--accent`. Never `#FF6600`: that value is in old stylesheets and in the logo artwork file, not on the sheet. |
+| `--color-tlb-dark-orange` | `#FF3300` | The sheet's Red. `--color-destructive`. |
 | `--color-tlb-black` / `-white` | `#000000` / `#FFFFFF` | |
 | `--color-tlb-charcoal` | `#1A1A1A` | Light-theme `secondary`. |
 | `--color-tlb-gray-50` / `-100` | `#F5F5F5` / `#E5E5E5` | |
@@ -147,7 +168,7 @@ Tailwind v4 only emits theme variables it sees used. A token nothing references 
 Not in the portal. They support composites only this repo ships (`ReviewItemCard`, `AuditTimeline`, `LiveSync`, `SignalBadge`):
 
 - Motion: `--duration-fast|base|slow` (120 / 180 / 280ms), `--ease-standard` `cubic-bezier(0.2, 0, 0, 1)`. (`--ease-out` is deliberately not redefined: it would change Tailwind's `ease-out` utility across the portal.)
-- Utilities: `eyebrow` (uppercase mono label), `figures` (tabular mono numerals), `lift` (2px hover lift), `pip` (status dot).
+- Utilities: `eyebrow` (the label style: Inter, sentence case, 12px medium, in `fg-faint`), `figures` (tabular numerals in Inter), `lift` (2px hover lift), `pip` (status dot).
 
 **A consumer that installs one of those composites must copy this block into its own token file.** The info, warning-dim and bg-sunken colours they also use are in the portal's token file itself since tlb-financial-tools#366.
 

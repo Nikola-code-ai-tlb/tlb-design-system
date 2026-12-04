@@ -9,7 +9,8 @@ The fastest-reading file in this repository. Print this and pin it next to your 
 - Wrap conditional classNames with `cn()` from `src/lib/utils.ts`.
 - Define variants with `class-variance-authority` (`cva`) inside the component file.
 - Pull colors from tokens: `bg-primary`, `text-foreground`, `border-border`, `text-tlb-orange`.
-- Pull fonts from tokens: `font-display`, `font-sans`, `font-mono`.
+- Pull fonts from tokens: `font-display` (Bebas Neue Pro, capitals), `font-sans` (Inter), `font-mono` (Inter with tabular numerals, for figures).
+- Set labels in the label style: `text-xs font-medium text-muted-foreground`, sentence case.
 - Use `lucide-react` for icons. Always.
 - Use `recharts` for charts. Always.
 - Use `react-hook-form` plus `zod` for forms. Always.

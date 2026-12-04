@@ -7,10 +7,16 @@
  * there first, then copy it here; never fork the values. See
  * docs/03-tokens-and-theme.md and docs/14-tlb-financial-tools-blueprint.md.
  *
+ * Colours and fonts follow the brand sheet ("Brand Guidelines - Visual 1") as
+ * of tlb-financial-tools#401: two faces (Bebas Neue Pro, Inter), no monospace,
+ * and every firm token a sheet colour or a lightness derivation of one. That
+ * portal change also dropped --color-blueprint-line and the tool-card hover
+ * motion; this copy still carries both until the next full re-copy.
+ *
  * The one block that is NOT in the portal is "Design-system additions" at the
  * bottom: tokens and utilities that composites only this repo ships rely on
- * (info, warning-dim, bg-sunken, motion, eyebrow/figures/lift/pip). A consumer
- * that installs one of those composites must copy that block too.
+ * (motion, eyebrow/figures/lift/pip). A consumer that installs one of those
+ * composites must copy that block too.
  *
  * Firm (portco) branding is colours only: each firm is a --firm-<key>-* token
  * set below, applied at runtime by applyFirmTheme() (src/lib/firm-themes.ts).
@@ -118,28 +124,41 @@
   --firm-tlb-chart-3-ink-light: #007376;
   --firm-tlb-chart-4-ink-light: #586C77;
 
+  /*
+   * Echelon's two primary identifiers are Echelon Blue and Acid Yellow. Acid
+   * Yellow only reads on a dark ground, and darkening it for a light page gave
+   * an olive that is not a brand colour. So the dark canvas takes the yellow
+   * and the light canvas takes Echelon Blue: fill, ink and the lead chart
+   * series. A blue fill needs a light label, hence accent-foreground-light,
+   * the only one in this file (applyFirmTheme falls back to
+   * accent-foreground for every other firm). chart-1-light and its ink are
+   * overrides, not derived: scripts/derive-chart-light-tracks.mjs lists them.
+   */
   --firm-echelon-accent: #E0FF00;
-  --firm-echelon-accent-light: #E0FF00;
+  --firm-echelon-accent-light: #000066;
   --firm-echelon-ink: #E0FF00;
-  --firm-echelon-ink-light: #6F7D00;
+  --firm-echelon-ink-light: #000066;
   --firm-echelon-accent-foreground: #000033;
+  --firm-echelon-accent-foreground-light: #FFFFFF;
   --firm-echelon-primary: #000066;
   --firm-echelon-chart-1: #E0FF00;
   --firm-echelon-chart-2: color-mix(in srgb, #0000CC 55%, #FFFFFF);
   --firm-echelon-chart-3: #F21D1D;
   --firm-echelon-chart-4: #F2F2F2;
-  --firm-echelon-chart-1-light: #7E9500;
+  --firm-echelon-chart-1-light: #000066;
   --firm-echelon-chart-2-light: #7373E3;
   --firm-echelon-chart-3-light: #F21D1D;
   --firm-echelon-chart-4-light: #8B8B8B;
-  --firm-echelon-chart-1-ink-light: #5C7000;
+  --firm-echelon-chart-1-ink-light: #000066;
   --firm-echelon-chart-2-ink-light: #5D5AC8;
   --firm-echelon-chart-3-ink-light: #CA0000;
   --firm-echelon-chart-4-ink-light: #696969;
 
-  --firm-improv-accent: #C13C86;
+  /* Dark takes Pulse Raspberry and light takes Noir Plum, both from the brand
+     sheet. Dark used to be #C13C86, a lightened plum that is on no sheet. */
+  --firm-improv-accent: #CC3366;
   --firm-improv-accent-light: #590341;
-  --firm-improv-ink: #C13C86;
+  --firm-improv-ink: #CC3366;
   --firm-improv-ink-light: #590341;
   --firm-improv-accent-foreground: #FFFFFF;
   --firm-improv-primary: #003B59;
@@ -233,7 +252,21 @@
   --firm-bluetrail-chart-4-ink-light: #4B6D7F;
 }
 
-/* Self-hosted brand wordmark face. Single cut: bold italic only. */
+/* Self-hosted brand face: Bebas Neue Pro, the official TLB heading font. Two
+   cuts ship: Bold for headings and figures, Bold Italic for the wordmark. Both
+   are declared at 700, so a heading at any weight resolves to the Bold file
+   rather than a synthesised one.
+   Bebas Neue Pro is licensed and this repo is public, so the files are NOT
+   here: a consuming app serves its own copies from /fonts/ (the portal's are
+   in apps/web/public/fonts/). Without them both rules fail quietly and the
+   stacks below fall back to Bebas Neue. */
+@font-face {
+  font-family: "Bebas Neue Pro";
+  src: url("/fonts/BebasNeuePro-Bold.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
 @font-face {
   font-family: "Bebas Neue Pro";
   src: url("/fonts/BebasNeuePro-BoldItalic.otf") format("opentype");
@@ -387,11 +420,18 @@ html {
   --color-chart-4: var(--firm-chart-4);
   --color-chart-5: #4A4A4A;
 
-  /* ===== Typography (TLB brand: Bebas Neue headings, Inter body) ===== */
-  --font-display: "Bebas Neue", "Arial Narrow", Impact, sans-serif;
+  /* ===== Typography (brand sheet: Bebas Neue Pro headings, Inter body) =====
+   * Two faces, nothing else. "Bebas Neue" stays in the display stack as the
+   * fallback for any app that does not serve the licensed Pro files, this
+   * repo's own demo site included (see docs/03-tokens-and-theme.md, "Fonts").
+   * There is no monospace face. font-mono is kept as the figures utility:
+   * Inter with tabular numerals, so the existing call sites keep working and
+   * columns of numbers still line up. */
+  --font-display: "Bebas Neue Pro", "Bebas Neue", "Arial Narrow", Impact, sans-serif;
   --font-brand: "Bebas Neue Pro", "Bebas Neue", "Arial Narrow", Impact, sans-serif;
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: "JetBrains Mono", "Fira Code", "Cascadia Code", Consolas, ui-monospace, monospace;
+  --font-mono: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono--font-feature-settings: "tnum";
 
   /* ===== Radii ===== */
   --radius: 0.375rem;
@@ -707,6 +747,13 @@ html {
     -moz-osx-font-smoothing: grayscale;
   }
 
+  /* Bebas Neue Pro has a lowercase; the caps-only Bebas Neue it replaces did
+     not. Display type is set in capitals (brand standard), so that stays the
+     default here. `normal-case` opts a single element out. */
+  .font-display {
+    text-transform: uppercase;
+  }
+
   ::-webkit-scrollbar {
     width: 6px;
     background: var(--color-background);
@@ -935,21 +982,21 @@ html {
  * Brand-neutral: every color comes from a semantic token.
  * ================================================================= */
 
-/* Uppercase monospace label: eyebrows, column heads, field labels. */
+/* The label style: Inter, sentence case, 12px medium. Eyebrows, column heads,
+   field labels. Not capitals, not letter-spaced, never under 12px. */
 @utility eyebrow {
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
   font-weight: 500;
   line-height: 1rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
   color: var(--color-fg-faint);
 }
 
-/* Figures: tabular monospace numerals that line up in columns. */
+/* Figures: tabular numerals in the body face (Inter), so they line up in
+   columns. There is no monospace face. */
 @utility figures {
-  font-family: var(--font-mono);
-  font-variant-numeric: tabular-nums slashed-zero;
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
 }
 
 /* A 2px lift on hover, for cards a reviewer scans and points at. */

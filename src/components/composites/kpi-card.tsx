@@ -23,7 +23,7 @@ function KpiCard({
       <CardContent className="px-6">
         <div className="flex items-start justify-between gap-3">
           <div className="space-y-2">
-            <p className="font-display text-xs uppercase tracking-wide text-muted-foreground">
+            <p className="text-xs font-medium text-muted-foreground">
               {label}
             </p>
             <p className="font-display text-4xl leading-none text-foreground">

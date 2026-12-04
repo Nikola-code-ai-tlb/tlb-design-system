@@ -5,23 +5,28 @@
     <link rel="icon" type="image/png" href="/tlb-arrow.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <!--
-      Fonts: Bebas Neue (display), Inter (body), JetBrains Mono (figures), from
-      Google Fonts without blocking first paint. The header wordmark face,
-      Bebas Neue Pro Bold Italic, is a licensed file: copy it from the
-      tlb-financial-tools repo to public/fonts/ and keep the preload below.
+      Fonts: the brand sheet names two faces, Bebas Neue Pro (headings) and
+      Inter (everything else). There is no monospace face.
+      Bebas Neue Pro is licensed and self-hosted: copy BebasNeuePro-Bold.otf
+      (headings, figures) and BebasNeuePro-BoldItalic.otf (the wordmark) from
+      the tlb-financial-tools repo (apps/web/public/fonts/) to public/fonts/
+      and keep the two preloads below. Until the files are there the display
+      stack falls back to Bebas Neue, which the Google Fonts link still
+      fetches alongside Inter, without blocking first paint.
     -->
     <link rel="preload" href="/fonts/BebasNeuePro-BoldItalic.otf" as="font" type="font/otf" crossorigin />
+    <link rel="preload" href="/fonts/BebasNeuePro-Bold.otf" as="font" type="font/otf" crossorigin />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap"
       rel="stylesheet"
       media="print"
       onload="this.media='all'"
     />
     <noscript>
       <link
-        href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap"
         rel="stylesheet"
       />
     </noscript>

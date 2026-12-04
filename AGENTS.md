@@ -103,10 +103,18 @@ Never duplicate a component that already exists. Search `src/components/` first.
 - Surfaces: `bg-bg-canvas` (page), `bg-card`, `bg-bg-raised` (hover, wells), `bg-bg-overlay` (menus). Text: `text-foreground`, `text-muted-foreground`, `text-fg-faint`.
 - Data signal only: `text-positive`, `text-negative`, `text-warning`. Charts: `var(--color-chart-1)` to `var(--color-chart-5)`.
 - Both themes are real. Dark is the default (`<html class="dark">`); light is a full track. Check every screen in both.
-- Display: `font-display` is **Bebas Neue**, always uppercase (page titles `font-display text-2xl uppercase`).
-- Body: `font-sans` is **Inter**, 14px. Figures, identifiers and header controls: `font-mono`, **JetBrains Mono**.
-- Wordmark only: `font-brand`, Bebas Neue Pro Bold Italic (licensed, self-hosted).
-- No other faces. Older docs named Manrope, Helvetica and Arial Black; they are wrong.
+- Two faces, from the brand sheet: **Bebas Neue Pro** for headings and **Inter** for everything else. There is no monospace face and no third face. JetBrains Mono, Manrope, Helvetica and Arial Black are gone.
+- Display: `font-display` is Bebas Neue Pro, falling back to Bebas Neue. Page titles are `font-display text-2xl`.
+- Body and labels: `font-sans` is Inter, 14px.
+- Figures: `font-mono`, or the `figures` utility. Both are Inter with tabular numerals, so columns line up. The `font-mono` name is historical.
+- Wordmark: `font-brand`, the same stack in Bold Italic.
+- Bebas Neue Pro is licensed. An app self-hosts the Bold and Bold Italic cuts at `/fonts/` (the portal's are in `apps/web/public/fonts/`). Never commit them to a public repo: this one does not carry them, and falls back to Bebas Neue.
+
+### Typography rules
+
+1. **Display type is capitals.** Bebas Neue Pro has a lowercase, so the token file sets `.font-display { text-transform: uppercase }`. Use `normal-case` to opt one element out.
+2. **Labels are Inter, sentence case, 12px**: `text-xs font-medium text-muted-foreground` (or the `eyebrow` utility). That covers KPI labels, table headers, eyebrows and card meta. Not capitals, not letter-spaced, never under 12px, never the display face.
+3. **The accent means something.** It marks the brand name, a primary action, a selected or pinned state, and "needs attention". Headings, icons and arrows are neutral.
 
 Full token map is in [docs/03-tokens-and-theme.md](./docs/03-tokens-and-theme.md).
 

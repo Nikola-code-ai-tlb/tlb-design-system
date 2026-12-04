@@ -8,7 +8,7 @@ Drop-in files for any TLB internal repository adopting the UI standards. Copy th
 |---|---|---|
 | `components.json` | Repo root | shadcn CLI configuration. The CLI reads this on every `shadcn add` call. |
 | `tailwind.css` | `src/styles/tailwind.css` (the portal uses `src/index.css`) | The complete tlb-financial-tools token file: palette, semantic tokens, light and dark tracks, firm token sets, base layer, flapboard and card motion. Add your `@source` lines at the top. |
-| `index.html` | Repo root | Google Fonts (Bebas Neue, Inter, JetBrains Mono), the Bebas Neue Pro preload, default `class="dark"` and the pre-paint theme script. Copy `public/brand/tlb/tlb-arrow.png` to your `public/` and the licensed `BebasNeuePro-BoldItalic.otf` from tlb-financial-tools to `public/fonts/`. |
+| `index.html` | Repo root | Google Fonts (Inter, plus Bebas Neue as the fallback), the two Bebas Neue Pro preloads, default `class="dark"` and the pre-paint theme script. Copy `public/brand/tlb/tlb-arrow.png` to your `public/` and the licensed `BebasNeuePro-Bold.otf` and `BebasNeuePro-BoldItalic.otf` from tlb-financial-tools (`apps/web/public/fonts/`) to `public/fonts/`. Do not commit the font files to a public repo. |
 | `lib-utils.ts` | `src/lib/utils.ts` | Exports `cn()`. Required by every shadcn component. |
 | `AGENTS.md.template` | `AGENTS.md` at repo root | Tells AI agents how to behave in this repo. |
 | `.cursorrules.template` | `.cursorrules` at repo root | Cursor-specific compact rules. |
