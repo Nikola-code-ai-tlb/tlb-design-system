@@ -13,7 +13,7 @@ Read files from there with your Read/Grep/Glob tools. Do not guess at components
 
 ## Source of truth
 
-The TLB look is the tlb-financial-tools portal's. Tokens, fonts and components here are copies of it, and `${CLAUDE_PLUGIN_ROOT}/docs/14-tlb-financial-tools-blueprint.md` describes how the portal is assembled. Firms (TLB and each portfolio company) differ by colour tokens only: never build a per-firm component, page, font or logo.
+The TLB look is the tlb-financial-tools portal's. Tokens, fonts and components here are copies of it, and `${CLAUDE_PLUGIN_ROOT}/docs/14-tlb-financial-tools-blueprint.md` describes how the portal is assembled. Firms (TLB and each portfolio company) differ by colour tokens only: never build a per-firm component, page or font, and never show a firm's logo in an app (the firms' logo files on the Logos page are downloads for documents and decks, not UI).
 
 ## Precedence
 

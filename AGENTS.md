@@ -8,7 +8,7 @@ If you are an AI agent and this file is present in the workspace, treat it as au
 
 The TLB look is defined by the **tlb-financial-tools** portal. This repo is its published copy: the token file, fonts, primitives and composites here are the portal's, and [docs/14-tlb-financial-tools-blueprint.md](./docs/14-tlb-financial-tools-blueprint.md) describes how the portal is assembled. When the two differ, the portal is right and this repo is out of date.
 
-**Firms are colours only.** Every firm (TLB and each portfolio company) uses the same components, fonts and TLB logo. A firm changes the accent, the header tint and the chart series through its `--firm-<key>-*` token set and `applyFirmTheme()`. Never build a per-firm component, page, font or logo. See [docs/12-firm-themes.md](./docs/12-firm-themes.md).
+**Firms are colours only.** Every firm (TLB and each portfolio company) uses the same components, fonts and TLB logo. A firm changes the accent, the header tint and the chart series through its `--firm-<key>-*` token set and `applyFirmTheme()`. Never build a per-firm component, page or font, and never show a firm's logo in an app. The firms' logo files are on the Logos page only as downloads for documents, decks and sites ([decision](./decisions/2026-12-04-portco-logos-on-the-logos-page.md)). See [docs/12-firm-themes.md](./docs/12-firm-themes.md).
 
 ## Stack You Are Allowed to Use
 

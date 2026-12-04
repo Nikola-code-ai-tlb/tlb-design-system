@@ -1,16 +1,16 @@
 # Project State: TLB Design System
 
 Current snapshot. Overwrite stale entries; this is not a changelog (git holds history).
-Last updated: 2026-12-04 · branch `feat/tlb-logo-library`
+Last updated: 2026-12-04 · branch `feat/portco-logos`
 
 ## Done
+- TLB logo library and the Logos page (merged, #23). The org root https://the-launch-box.github.io/ is a landing page served by the `The-Launch-Box/the-launch-box.github.io` repo (it was a 404).
 - Brand sheet colours, two faces and the label style (merged, #22).
 - Registry of shadcn primitives and TLB composites on GitHub Pages; Claude Code plugin marketplace (`.claude-plugin/`, `skills/`), `llms.txt`.
 - **tlb-financial-tools is the source of truth** (merged, #21): token file, fonts, shared primitives and composites copied from the portal; `AppShell` rebuilt as the portal shell; `firm-themes` lib and `theme-toggle` added; portco components, pages, tokens and logos removed; docs rewritten, including the rebuild blueprint (`docs/14-...`). ADR `decisions/2026-11-09-fintools-is-the-source-of-truth.md`.
 
 ## In flight
-- `feat/tlb-logo-library` PR: the full logo library in `public/brand/tlb/logos/` (30 files, from the brand team's 2026-12-04 OneDrive export, ARCHIVE folder and fonts left out), two new transparent "Accelerated by" lockups, and the Logos page (`#/logos`). Goes live when merged (Pages deploys from `main`).
-- The org root, https://the-launch-box.github.io/, was a 404 (and `AppShell`'s brand link points at `/`, so the demo site's logo led there). It is now served by the `The-Launch-Box/the-launch-box.github.io` repo: a static landing page linking to this site's pages.
+- `feat/portco-logos` PR: the official logos of Echelon, Hyperscayle, Improv, VEscape Labs, DX Foundation and Blue Trail Digital in `public/brand/firms/`, a tab per firm on the Logos page, and the firm rule narrowed to "never show a firm's logo in an app". Published with IT/Alam approval (confirmed by Nikola, ADR `decisions/2026-12-04-portco-logos-on-the-logos-page.md`).
 
 ## Blocked / not started
 - Copying from the portal is manual. Generating `src/styles/tailwind.css` from the portal in CI would stop drift.
@@ -22,7 +22,9 @@ Last updated: 2026-12-04 · branch `feat/tlb-logo-library`
 - `npm run lint` has no working eslint config (pre-existing).
 
 ## Last decision
+- 2026-12-04: portfolio company logos are published as downloads on the Logos page; apps still never show a firm's logo (ADR above).
 - Colours and fonts come from the brand sheet; a firm token is a sheet colour or a lightness derivation of one. Portal decision 0024, mirrored here without a second ADR.
 
 ## Next step
-- Review and merge `feat/tlb-logo-library`. Then let the Echelon Automation Hub and the other consumers re-pull and self-host the two Bebas Neue Pro files.
+- Review and merge `feat/portco-logos`. Then let the Echelon Automation Hub and the other consumers re-pull and self-host the two Bebas Neue Pro files.
+- `ToolTabs` (copied from the portal) wraps its tabs but keeps the strip one row high; fix it in the portal first if a tool ever has more tabs than fit on a phone.

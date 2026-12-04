@@ -1,6 +1,6 @@
 # Firm Themes
 
-TLB apps serve several firms: TLB itself and its portfolio companies. **A firm changes colours, nothing else.** Every firm gets the same TLB components, the same two fonts (Bebas Neue Pro and Inter), the same layout and the TLB logo. This is how tlb-financial-tools works, and it replaces the per-portco component sets, fonts and logos this repo used to carry.
+TLB apps serve several firms: TLB itself and its portfolio companies. **A firm changes colours, nothing else.** Every firm gets the same TLB components, the same two fonts (Bebas Neue Pro and Inter), the same layout and the TLB logo. This is how tlb-financial-tools works, and it replaces the per-portco component sets, fonts and logos this repo used to carry. The firms' logo files are published again on the Logos page, but only as downloads for documents, decks and sites: an app still never shows one ([decision](../decisions/2026-12-04-portco-logos-on-the-logos-page.md)).
 
 Why: one component set means one place to fix a bug and one look to learn. Portco brand assets also carry legal weight. Echelon's are restricted, and adding any portco's logo or typeface to a TLB app needs written approval from TLB IT.
 
@@ -96,4 +96,4 @@ The chart series are sheet colours too, with their light tracks derived. The val
 3. Add `{ key, name, displayName }` to `FIRM_THEMES` in the portal's `firm-themes.ts`.
 4. Copy both files here and add the firm to the table above.
 
-Do not add a logo, typeface, component or page for the firm.
+Do not add a typeface, component or page for the firm, and do not show its logo in an app. To publish its logo files on the Logos page, get written approval from TLB IT first, then add them to `public/brand/firms/<key>/` and `src/pages/firm-logos.ts`.
