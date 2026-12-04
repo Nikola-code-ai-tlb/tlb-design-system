@@ -89,7 +89,7 @@ Built on the same tokens; some need the [design-system additions](./03-tokens-an
 - Native `<select>` styled by hand; use `Select`.
 - Hand-styled `<button>` where `Button` fits.
 - Labels smaller than `text-xs` (`text-[9px]`, `text-[10px]`).
-- Any per-firm component, font or logo. Firms differ by colour tokens only.
+- Any per-firm component or font, or a firm's logo in an app. Firms differ by colour tokens only. (Firm logo files exist on the Logos page as downloads, not as UI.)
 
 ## Adding a new composite
 

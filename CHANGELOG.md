@@ -7,6 +7,14 @@ Versioning uses a calendar scheme: `YYYY.Q.PATCH`.
 
 ## [Unreleased]
 
+### Added (2026-12-04: portfolio company logos)
+- The official logo files of the six firms the portal themes, in `public/brand/firms/<key>/`: Echelon (five layouts in up to six colourways), Hyperscayle (PNG only, as supplied), Improv, VEscape Labs, DX Foundation and Blue Trail Digital. 144 files, about 4.2 MB. Published with TLB IT's approval; see `decisions/2026-12-04-portco-logos-on-the-logos-page.md` for what was left out and why.
+- The Logos page has a tab per firm (`#/logos?firm=<key>`), each with a link to the firm's brand guidelines. A logo with several colourways lists one row of downloads per colour.
+
+### Changed (2026-12-04)
+- The firm rule in AGENTS.md, docs 04 and 12 and the plugin skill now reads "never show a firm's logo in an app" instead of banning firm logos outright. Firms are still themed by colour only.
+- The Logos page uses the Tabs primitive rather than `ToolTabs`: `ToolTabs` lets its strip wrap but keeps it one row high, so seven tabs on a phone spilled onto the content.
+
 ### Added (2026-12-04: the logo library)
 - Every Launch Box logo in `public/brand/tlb/logos/`: primary (horizontal and stacked, black and white lettering), secondary (arrow, three block marks), "Accelerated by The Launch Box" and TLB Mexico. SVG masters, 2400px and 600px PNGs where the brand team supplied them. Archived artwork and the licensed fonts are not included.
 - Two new transparent "Accelerated by The Launch Box" lockups with the badge removed: `accelerated-by-tlb-white.png` (dark backgrounds) and `accelerated-by-tlb-black.png` (light backgrounds). Both are cut from the dark badge, whose edges are clean; the cyan badge has resampling halos around the arrow.

@@ -27,7 +27,7 @@ Claude Code users: install the plugin instead of reading this file (see docs/13-
 - [Firm themes, colours only](https://raw.githubusercontent.com/The-Launch-Box/tlb-design-system/main/docs/12-firm-themes.md)
 - [Blueprint: rebuilding tlb-financial-tools](https://raw.githubusercontent.com/The-Launch-Box/tlb-design-system/main/docs/14-tlb-financial-tools-blueprint.md)
 - [Brand and voice](https://raw.githubusercontent.com/The-Launch-Box/tlb-design-system/main/docs/00-brand-and-voice.md)
-- [Logos, with downloads](https://the-launch-box.github.io/tlb-design-system/#/logos): every Launch Box logo as SVG and PNG. Files are at `https://the-launch-box.github.io/tlb-design-system/brand/tlb/logos/<file>`, for example `tlb-logo.svg`, `tlb-logo-white.svg`, `accelerated-by-tlb-white.png`.
+- [Logos, with downloads](https://the-launch-box.github.io/tlb-design-system/#/logos): every Launch Box logo as SVG and PNG, and a tab per portfolio company (`#/logos?firm=<key>`, keys as in firm-themes) with its official logo files under `brand/firms/<key>/`. Firm logos are for documents and decks; never put one in an app's UI. Files are at `https://the-launch-box.github.io/tlb-design-system/brand/tlb/logos/<file>`, for example `tlb-logo.svg`, `tlb-logo-white.svg`, `accelerated-by-tlb-white.png`.
 
 ## Optional
 

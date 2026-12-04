@@ -23,7 +23,9 @@ The board uses hash routing, so every surface has a stable deep link.
 
 Every Launch Box logo (primary, secondary, "Accelerated by The Launch Box" and TLB Mexico) lives in [`public/brand/tlb/logos/`](./public/brand/tlb/logos/), as SVG masters and PNG exports where the brand team supplied them. The Logos page previews each one and links its files.
 
-Firms are themed by colour tokens only: every firm gets the same components, fonts and TLB logo. The per-portco brand pages, fonts and logos this repo used to carry were removed on 2026-11-09 (see [docs/12-firm-themes.md](./docs/12-firm-themes.md)).
+The Logos page also has a tab for each portfolio company the portal themes (Echelon, Hyperscayle, Improv, VEscape Labs, DX Foundation, Blue Trail Digital), with their official logo files in [`public/brand/firms/`](./public/brand/firms/) and a link to each firm's brand guidelines. They are downloads for documents, decks and sites made for that firm, published with TLB IT's approval ([decision](./decisions/2026-12-04-portco-logos-on-the-logos-page.md)).
+
+Firms are themed by colour tokens only: every firm gets the same components, fonts and TLB logo, and an app never shows a firm's logo. The per-portco brand pages, components and fonts this repo used to carry were removed on 2026-11-09 (see [docs/12-firm-themes.md](./docs/12-firm-themes.md)).
 
 ## Stack
 
